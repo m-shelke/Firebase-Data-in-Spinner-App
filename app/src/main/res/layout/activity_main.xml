@@ -13,27 +13,55 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
         android:hint="Give input to Spinner"
-        android:typeface="serif"
         android:inputType="text"
+        android:typeface="serif"
         app:layout_constraintTop_toTopOf="parent" />
 
-
-    <Spinner
-        android:id="@+id/spinner"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:padding="10dp"
-        app:layout_constraintTop_toBottomOf="@id/inputEd" />
-
     <Button
-        android:id="@+id/sendDataBtn"
+        android:id="@+id/sendUserInputBtn"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="10dp"
-        android:text="Send Data To Firebase"
+        android:text="Send User Input To Firebase"
         android:textStyle="bold"
         android:typeface="serif"
-        app:layout_constraintTop_toBottomOf="@id/spinner"/>
+        app:layout_constraintTop_toBottomOf="@id/inputEd" />
+
+    <TextView
+        android:id="@+id/planetTv"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="Choose Planet"
+        android:textAlignment="center"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:typeface="serif"
+        app:layout_constraintEnd_toEndOf="@id/sendUserInputBtn"
+        app:layout_constraintStart_toStartOf="@id/sendUserInputBtn"
+        app:layout_constraintTop_toBottomOf="@id/sendUserInputBtn" />
+
+    <Spinner
+        android:id="@+id/spinner"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:padding="10dp"
+        android:spinnerMode="dropdown"
+        android:splitMotionEvents="true"
+        app:layout_constraintEnd_toEndOf="@id/planetTv"
+        app:layout_constraintStart_toStartOf="@id/planetTv"
+        app:layout_constraintTop_toBottomOf="@id/planetTv" />
+
+    <Button
+        android:id="@+id/sendSpinnerDataBtn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="10dp"
+        android:text="Send Spinner Data To Firebase"
+        android:textStyle="bold"
+        android:typeface="serif"
+        app:layout_constraintTop_toBottomOf="@+id/spinner" />
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>

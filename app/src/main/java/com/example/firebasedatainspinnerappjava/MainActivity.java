@@ -2,6 +2,7 @@ package com.example.firebasedatainspinnerappjava;
 
 import android.os.Bundle;
 import android.view.View;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Toast;
 
@@ -24,10 +25,14 @@ import com.google.firebase.database.ValueEventListener;
 import java.util.ArrayList;
 import java.util.Objects;
 
-public class MainActivity extends AppCompatActivity {
+//implementing interface i.e implements AdapterView.OnItemSelectedListener this and override req. method
+public class MainActivity extends AppCompatActivity implements AdapterView.OnItemSelectedListener {
 
     //View Binding obj of this Activity/class
     ActivityMainBinding binding;
+
+    //this variable hold the Spinner item data value
+    String spinnerItemValue;
 
     //Database reference
     DatabaseReference databaseReference;
@@ -56,11 +61,15 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
+        //setting listener on spinner and reference of Activity
+        binding.spinner.setOnItemSelectedListener(this);
+
         // getting firebase realtime database main root and attaching our custom data root inside it
         databaseReference = FirebaseDatabase.getInstance().getReference("SpinnerData");
 
 
-       binding.sendDataBtn.setOnClickListener(new View.OnClickListener() {
+        //onclick listener on this button
+       binding.sendUserInputBtn.setOnClickListener(new View.OnClickListener() {
            @Override
            public void onClick(View v) {
 
@@ -69,10 +78,22 @@ public class MainActivity extends AppCompatActivity {
            }
        });
 
+       //onclick listener on this button
+       binding.sendSpinnerDataBtn.setOnClickListener(new View.OnClickListener() {
+           @Override
+           public void onClick(View v) {
+
+               //calling storeSpinnerDataInFirebase(); method
+               storeSpinnerDataInFirebase(spinnerItemValue);
+           }
+       });
+
        //initiate ArrayList
        arrayList = new ArrayList<>();
        //initiate ArrayAdapter and passing req. parameters
        arrayAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item,arrayList);
+       //setting dropdown item layout to arrayAdapter
+       arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
        //setting adapter to spinner
        binding.spinner.setAdapter(arrayAdapter);
 
@@ -80,6 +101,22 @@ public class MainActivity extends AppCompatActivity {
        fetchDataInSpinner();
     }
 
+    //creating method for storing Spinner data inside firebase realtime database
+    private void storeSpinnerDataInFirebase(String spinnerItemValue) {
+
+        //getting unique push key for node path
+        String id = databaseReference.push().getKey();
+        //id value should not be null
+        assert id != null;
+
+        //new databaseReference for Spinner value selected
+        databaseReference.child("Planet").child(id).child("Selected Planet").setValue(spinnerItemValue);
+
+        //showing toast message for confirming to user
+        Toast.makeText(this, "Planet Value Saved", Toast.LENGTH_SHORT).show();
+    }
+
+    //creating method for fetching Spinner data inside spinner
     private void fetchDataInSpinner() {
 
         //listening values/data of this databaseReference node
@@ -105,6 +142,8 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+
+    //creating method for inserting data for Spinner data inside firebase realtime database
     private void insertData() {
 
         //getting input data from Edit text of XML Layout
@@ -139,6 +178,20 @@ public class MainActivity extends AppCompatActivity {
                         }
                     }
                 });
+
+    }
+
+    //overriding interface methods
+    @Override
+    public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+
+        //getting and setting spinner item selected value inside this variable
+        spinnerItemValue = binding.spinner.getSelectedItem().toString();
+        binding.planetTv.setText(spinnerItemValue);
+    }
+
+    @Override
+    public void onNothingSelected(AdapterView<?> parent) {
 
     }
 }
